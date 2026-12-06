@@ -32,6 +32,40 @@ The game engine currently includes the following features:
 - A custom thread pool implementation with no contention
 - **Using data driven approach to perform rendering**
 
+## Build
+
+The project is built with CMake + Ninja and the MSVC compiler, and edited/debugged with VS Code. The Visual Studio IDE is not needed.
+
+### Prerequisites (Windows 10/11 x64)
+
+1. [Git for Windows](https://git-scm.com/downloads/win).
+2. **Build Tools for Visual Studio 2026**: on <https://visualstudio.microsoft.com/downloads/>, *All Downloads* > *Expand All* > *Tools for Visual Studio* > *Build Tools for Visual Studio 2026*. In the installer:
+    - workload **Desktop development with C++**, with *MSVC v145*, *Windows 11 SDK (10.0.26100)* and *C++ CMake tools for Windows* (brings CMake and Ninja);
+    - *Language packs* tab: **English** (the build forces English compiler messages, required for Ninja's header dependency tracking).
+3. [VS Code](https://code.visualstudio.com/download) with the [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) and [CMake Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools) extensions (VS Code suggests them when the folder is opened).
+4. To run the game: a DirectX 12 GPU, and the Windows optional feature *Graphics Tools* for the D3D12 debug layer.
+
+The NuGet packages (boost, DirectXTK12, DirectXTex, DXC, WinPixEventRuntime) are downloaded by CMake into `Output/Packages` at the first configure: an internet connection is needed once.
+
+### In VS Code
+
+1. *File > Open Folder*, the repository root.
+2. `Ctrl+Shift+P` > **CMake: Select Configure Preset** > `msvc`.
+3. `Ctrl+Shift+P` > **CMake: Select Build Preset** > `Debug`, `DebugFast`, `Profile` or `Release`.
+4. `Ctrl+Shift+B` to build, `F5` to run **MegaProject** (it runs from `Assets/`, with the natvis visualizers).
+5. **Tasks: Run Task** > **Run MegaWorldGen** regenerates the resources files and `Shared/Generated` headers.
+
+### From a terminal
+
+In the **x64 Native Tools Command Prompt for VS 2026**:
+
+```bat
+cmake --preset msvc
+cmake --build --preset release
+```
+
+Executables are written to `Output/Bin/x64/<Config>/`. The game must be started from the `Assets` folder.
+
 ## Dev log
 
 ### Version 0.35 (November 17th 2026)
